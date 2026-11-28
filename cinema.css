@@ -657,14 +657,6 @@
   background: transparent;
 }
 
-.has-contact-film .team-inner {
-  display: block;
-}
-
-.has-contact-film .team-media {
-  display: none;
-}
-
 .has-contact-film .team-copy {
   inline-size: min(47%, 35rem);
   opacity: var(--contact-team-alpha, 1);

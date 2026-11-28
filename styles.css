@@ -324,7 +324,7 @@ img { display: block; max-inline-size: 100%; }
 
 .care-media--food { background: #c3a185; }
 
-.care-media img, .team-media img {
+.care-media img {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -377,31 +377,6 @@ img { display: block; max-inline-size: 100%; }
   color: var(--ivory);
 }
 
-.team-inner {
-  display: grid;
-  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
-  align-items: center;
-  gap: clamp(2.5rem, 8vw, 8.8rem);
-}
-
-.team-media {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: .93;
-  border: 1px solid #d2a18265;
-  border-radius: 46% 46% .5rem .5rem / 27% 27% .5rem .5rem;
-  background: #552834;
-}
-
-.team-media img { object-position: 56% 59%; }
-
-.team-media::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #34172184, transparent 43%);
-  content: "";
-}
-
 .team-copy { max-inline-size: 43rem; }
 .team-copy :is(.eyebrow, .display em, .text-link) { color: var(--gold); }
 .team-copy :focus-visible { outline-color: var(--gold); }
@@ -414,22 +389,53 @@ img { display: block; max-inline-size: 100%; }
 .team-copy .section-title em { display: block; }
 
 .team-list {
+  --team-portrait-size: clamp(3.5rem, 6vw, 4.65rem);
   margin-block-end: 1rem;
   border-block-start: 1px solid #825e62;
 }
 
 .team-list > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .15rem 1rem;
-  padding-block: .92rem;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: .2rem;
+  min-block-size: calc(var(--team-portrait-size) + 1.25rem);
+  padding: .625rem 0 .625rem calc(var(--team-portrait-size) + clamp(.85rem, 1.6vw, 1.4rem));
   border-block-end: 1px solid #825e62;
+}
+
+.team-portrait {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: var(--team-portrait-size);
+  block-size: var(--team-portrait-size);
+  border: 1px solid #d2a18295;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--wine);
 }
 
 .team-list dt { font: 400 clamp(1.85rem, 2.75vw, 2.7rem) / 1.08 var(--serif); }
 .team-list dd { color: #eed8d1; font-size: .875rem; }
+
+@media (width > 47rem) {
+  .contact-story:not(.has-contact-film) .team-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    column-gap: clamp(2.5rem, 8vw, 8.8rem);
+    max-inline-size: none;
+  }
+
+  .contact-story:not(.has-contact-film) .team-list {
+    --team-portrait-size: clamp(5rem, 8vw, 7.5rem);
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin: 0;
+  }
+}
 
 .visit {
   position: relative;
@@ -535,12 +541,6 @@ img { display: block; max-inline-size: 100%; }
   .team-list > div:nth-child(2).in-view { animation-delay: .09s; }
 
   @supports (animation-timeline: view()) {
-    .js-ready .team-media img {
-      animation: team-camera linear both;
-      animation-timeline: view();
-      animation-range: entry 2% exit 94%;
-    }
-
     .js-ready .visit::before {
       animation: visit-curve linear both;
       animation-timeline: view();
@@ -557,11 +557,6 @@ img { display: block; max-inline-size: 100%; }
 @keyframes care-shutter {
   0% { clip-path: inset(0 80% 0 0 round 40% 40% 0 0); }
   100% { clip-path: inset(0 round 0); }
-}
-
-@keyframes team-camera {
-  0% { transform: scale(1.35) translateY(9%); }
-  100% { transform: scale(1.05) translateY(-2%); }
 }
 
 @keyframes visit-curve {
@@ -644,7 +639,7 @@ img { display: block; max-inline-size: 100%; }
 
   .section-title { font-size: clamp(3.55rem, 12.5vw, 6.2rem); }
 
-  .care-heading, .care-panel, .team-inner, .visit-inner { grid-template-columns: minmax(0, 1fr); }
+  .care-heading, .care-panel, .visit-inner { grid-template-columns: minmax(0, 1fr); }
 
   .care-heading .intro { justify-self: start; }
   .care-media {
@@ -655,13 +650,6 @@ img { display: block; max-inline-size: 100%; }
 
   .care-copy .care-title { font-size: clamp(2.95rem, 10vw, 4.5rem); }
 
-  .team-media {
-    inline-size: min(100%, 31rem);
-    aspect-ratio: 1.22;
-    border-radius: 47% 47% .45rem .45rem / 27% 27% .45rem .45rem;
-  }
-
-  .team-inner { gap: 1.75rem; }
   .team-copy .section-title { font-size: clamp(3.6rem, 12.8vw, 6rem); }
   .team-copy .section-title em { display: inline; }
 
