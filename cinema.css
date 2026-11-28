@@ -635,6 +635,8 @@
 .has-contact-film .contact-stage {
   --contact-camera-inset: 0 -3% 0 9%;
   --contact-camera-origin: 52% 56%;
+  --contact-curve-depth: clamp(2.4rem, 9svh, 5.4rem);
+  --contact-stage-curve: calc(var(--contact-curve-depth) * (1 - var(--contact-opening, 0)));
   position: sticky;
   inset-block-start: var(--header-height);
   display: grid;
@@ -642,7 +644,17 @@
   min-block-size: var(--contact-stage-height);
   isolation: isolate;
   overflow: clip;
-  background: var(--night);
+  background: var(--paper);
+}
+
+.has-contact-film .contact-stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8% 0;
+  border-radius: 50% 50% 0 0 / var(--contact-stage-curve) var(--contact-stage-curve) 0 0;
+  background: #26151a;
+  background: color-mix(in srgb, #26151a, var(--paper) var(--contact-daylight, 0%));
+  content: "";
 }
 
 .has-contact-film .contact-stage > :is(.team, .visit) {
@@ -663,25 +675,34 @@
   transform: translateY(var(--contact-team-y, 0));
 }
 
+.has-contact-film .team-copy:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
 .has-contact-film .team-copy .section-title,
 .has-contact-film .visit-copy .section-title {
   font-size: clamp(3.8rem, 7.45vw, 7.5rem);
 }
 
 .contact-film {
+  --contact-frame-curve: calc(var(--contact-curve-depth) * (1 - var(--contact-opening, 0)) * 1.4);
+  --contact-frame-feather: calc(1px + (1 - var(--contact-opening, 0)) * 3.6rem);
   position: absolute;
   z-index: 0;
   inset: 0;
   overflow: hidden;
+  border-radius: 49% 51% 0 0 / var(--contact-frame-curve) var(--contact-frame-curve) 0 0;
+  mask-image: linear-gradient(180deg, transparent, #000 var(--contact-frame-feather),
+    #000 calc(100% - var(--contact-tail-feather, 0%)), transparent);
+  transform: translate3d(0, var(--contact-frame-y, 0px), 0);
   pointer-events: none;
-  background: #26151a;
-  background: color-mix(in srgb, #26151a, var(--paper) var(--contact-daylight, 0%));
 }
 
 .contact-film-camera {
   position: absolute;
   inset: var(--contact-camera-inset);
-  transform: scale(var(--contact-dolly, 1));
+  transform: translate3d(0, var(--contact-camera-y, 0px), 0) scale(var(--contact-dolly, 1));
   transform-origin: var(--contact-camera-origin);
   mask-image: linear-gradient(90deg, transparent, #000 26%);
 }
@@ -707,7 +728,7 @@
 }
 
 .contact-film.has-movie video {
-  opacity: var(--contact-footage-alpha, 0);
+  opacity: 1;
 }
 
 .contact-film::after {
@@ -738,6 +759,34 @@
   background: #f9efe3e6;
 }
 
+@media (width > 47rem) and (max-height: 53rem) {
+  .has-contact-film .contact-stage > :is(.team, .visit) {
+    padding-block: clamp(1rem, 3svh, 2rem);
+  }
+
+  .has-contact-film .team-copy .section-title,
+  .has-contact-film .visit-copy .section-title {
+    font-size: clamp(2.8rem, 9.4svh, 6.3rem);
+  }
+
+  .has-contact-film .team-copy .section-title {
+    margin-block: .6rem clamp(.75rem, 2.4svh, 1.45rem);
+  }
+
+  .has-contact-film .team-list {
+    --team-portrait-size: clamp(2.75rem, 8.3svh, 4.25rem);
+    margin-block-end: 0;
+  }
+
+  .has-contact-film .team-list dt {
+    font-size: clamp(1.65rem, 4.3svh, 2.45rem);
+  }
+
+  .has-contact-film .team-story {
+    margin-block: .65rem;
+  }
+}
+
 @media (max-width: 47rem) {
   .contact-story {
     --contact-runway: clamp(24rem, 68svh, 36rem);
@@ -745,6 +794,7 @@
 
   .has-contact-film .contact-stage {
     --contact-camera-inset: 8% 0 -8%;
+    --contact-curve-depth: clamp(2rem, 7svh, 3.75rem);
   }
 
   .has-contact-film .contact-stage > .team {

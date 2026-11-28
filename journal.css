@@ -96,6 +96,11 @@
 .journal-controls button:not([aria-disabled="true"]):hover { background: var(--gold); }
 .journal-arrow-back { --angle: 180deg; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .journal-controls button { transition: background-color .18s ease, opacity .18s ease, transform .18s ease; }
+  .journal-controls button:not([aria-disabled="true"]):active { transform: scale(.94); }
+}
+
 .journal-controls output {
   padding: .3rem .65rem;
   font-size: .73rem;

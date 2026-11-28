@@ -25,7 +25,10 @@ export function mountContactFilm(backdrop) {
   let origin = 0;
   let range = 1;
   let stageHeight = 0;
-  let previous;
+  let approach = 0;
+  let openingDistance = 1;
+  let playbackCurve = 1;
+  let previousOffset;
 
   function mediaPath(element) {
     return (narrow.matches && element.dataset.mobile) || element.dataset.src;
@@ -34,37 +37,49 @@ export function mountContactFilm(backdrop) {
   function render(scrollPosition) {
     if (backdrop.hidden) return;
 
-    const offset = scrollPosition - origin;
-    if (!navigator.connection?.saveData && offset > -stageHeight * 1.35 && offset < range + stageHeight) {
+    const distance = scrollPosition - origin;
+    if (!navigator.connection?.saveData && distance > -stageHeight * 1.8 && distance < range + stageHeight) {
       movie.setSource(mediaPath(video));
     }
-    const progress = clamp(offset / range);
-    if (progress === previous) return;
-    previous = progress;
+    const offset = Math.max(-approach, Math.min(range + stageHeight, distance));
+    if (offset === previousOffset) return;
+    previousOffset = offset;
 
-    const frame = clamp((progress - .035) / .865);
-    // The light in the take reaches the water before the contact details come in.
-    const teamExit = ease(progress, .43, .595);
-    const arrival = ease(progress, .65, .82);
-    const cameraPush = ease(progress, .09, .45) * (1 - ease(progress, .55, .89));
+    const travel = offset + approach;
+    const opening = clamp(travel / openingDistance);
+    const frame = clamp(travel / (approach + range)) ** playbackCurve;
+    const release = clamp((offset - range) / stageHeight);
+    // Subtract the stage's normal travel so the film crosses the sticky point at the same speed.
+    const viewportTop = approach * (1 - opening) ** 1.28;
+    const settle = .04 * ease(opening, .28, .88) * (1 - ease(frame, .35, .95));
+    // Let the footage lag behind the stage when it returns to normal scrolling.
+    const exitGlide = .18 * release + .09 * (1 - Math.exp(-release * 9));
+    const frameY = Math.max(0, viewportTop + Math.min(0, offset)) + stageHeight * (settle + exitGlide);
+    const cameraY = -.062 * stageHeight * (1 - ease(opening, .1, .88));
+    const cameraPush = ease(frame, .16, .35) * (1 - ease(frame, .43, .87));
+    const teamEntry = ease(opening, .12, .54);
+    const teamExit = ease(frame, .37, .57);
+    const arrival = ease(frame, .65, .84);
     movie.render(frame);
 
     const properties = {
-      "--contact-film-progress": progress,
-      "--contact-footage-alpha": ease(progress, .045, .115) * (1 - ease(progress, .935, .995)),
-      "--contact-film-impact": ease(progress, .17, .38),
-      "--contact-film-ending": ease(progress, .56, .84),
-      "--contact-dolly": 1 + .10 * cameraPush,
-      "--contact-shade-alpha": 1 - ease(progress, .47, .76),
-      "--contact-daylight": (100 * ease(progress, .59, .79)) + "%",
-      "--contact-team-alpha": 1 - teamExit,
-      "--contact-team-y": (-1.45 * teamExit) + "rem",
+      "--contact-opening": ease(opening, .12, .97),
+      "--contact-frame-y": frameY + "px",
+      "--contact-tail-feather": (11 * ease(frame, .75, 1)) + "%",
+      "--contact-camera-y": cameraY + "px",
+      "--contact-film-impact": ease(frame, .14, .33),
+      "--contact-film-ending": ease(frame, .53, .88),
+      "--contact-dolly": 1 + .085 * cameraPush,
+      "--contact-shade-alpha": 1 - ease(frame, .42, .76),
+      "--contact-daylight": (100 * ease(frame, .60, .82)) + "%",
+      "--contact-team-alpha": teamEntry * (1 - teamExit),
+      "--contact-team-y": (2.1 * (1 - teamEntry) - 1.45 * teamExit) + "rem",
       "--contact-visit-alpha": arrival,
       "--contact-visit-y": (1.7 * (1 - arrival)) + "rem",
     };
     for (const [name, value] of Object.entries(properties)) stage.style.setProperty(name, value);
-    team.inert = progress >= .55;
-    contact.inert = progress < .77;
+    team.inert = frame >= .515;
+    contact.inert = frame < .78;
   }
 
   function measure() {
@@ -74,6 +89,10 @@ export function mountContactFilm(backdrop) {
     origin = story.getBoundingClientRect().top + scrollY - inset;
     stageHeight = stage.offsetHeight;
     range = Math.max(1, story.offsetHeight - stageHeight);
+    approach = stageHeight * .8;
+    openingDistance = approach + Math.min(stageHeight * .41, range * .52);
+    // The drop is about to touch the water when the stage reaches the header.
+    playbackCurve = Math.log(.13) / Math.log(approach / (approach + range));
 
     // Keep the drop fixed as the framing moves in at impact.
     const [width, height, impactX, impactY] = narrow.matches
@@ -83,7 +102,7 @@ export function mountContactFilm(backdrop) {
     const x = camera.offsetWidth / 2 + (impactX - .5) * width * cover;
     const y = camera.offsetHeight / 2 + (impactY - .5) * height * cover;
     stage.style.setProperty("--contact-camera-origin", x + "px " + y + "px");
-    previous = undefined;
+    previousOffset = undefined;
     render(scrollY);
   }
 
@@ -121,15 +140,17 @@ export function mountContactFilm(backdrop) {
 
   function destination(hash) {
     if (hash === "#" + contact.id) return contact;
-    if (hash === "#" + team.id || hash === "#" + story.id) return team;
+    if (hash === "#" + team.id) return team;
+    if (hash === "#" + story.id) return story;
     return null;
   }
 
   function jump(target, focus) {
     measure();
-    scrollTo({ top: origin + (target === contact ? range : 0), behavior: "instant" });
+    const offset = target === story ? -approach : target === contact ? range : 0;
+    scrollTo({ top: origin + offset, behavior: "instant" });
     render(scrollY);
-    if (focus) target.focus({ preventScroll: true });
+    if (focus && target !== story) target.focus({ preventScroll: true });
   }
 
   document.addEventListener("click", (event) => {
@@ -161,7 +182,15 @@ export function mountContactFilm(backdrop) {
   motion.addEventListener("change", configure);
   narrow.addEventListener("change", configure);
   configure();
-  if (destination(location.hash)) requestAnimationFrame(followHash);
+
+  const initialHash = location.hash;
+  if (destination(initialHash)) {
+    const followInitialHash = () => requestAnimationFrame(() => {
+      if (location.hash === initialHash) followHash();
+    });
+    if (document.readyState === "complete") followInitialHash();
+    else addEventListener("load", followInitialHash, { once: true });
+  }
 
   return render;
 }

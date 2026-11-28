@@ -1,5 +1,6 @@
 import { mountFilm } from "./film.js";
 import { mountContactFilm } from "./contact-film.js";
+import { mountPassages } from "./passages.js";
 
 const menu = document.querySelector(".mobile-menu");
 const menuToggle = menu.querySelector("summary");
@@ -33,7 +34,11 @@ for (const picture of document.querySelectorAll("main img")) {
 }
 document.documentElement.classList.add("js-ready");
 const renderContactFilm = mountContactFilm(document.querySelector("[data-contact-film]"));
-mountFilm(document.querySelector("[data-film]"), renderContactFilm);
+const renderPassages = mountPassages();
+mountFilm(document.querySelector("[data-film]"), (position) => {
+  renderContactFilm?.(position);
+  renderPassages(position);
+});
 
 const tabs = document.querySelector(".care-tabs");
 const controls = [...tabs.querySelectorAll("[data-care-tab]")];

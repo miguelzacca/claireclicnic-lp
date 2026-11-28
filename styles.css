@@ -505,6 +505,34 @@ img { display: block; max-inline-size: 100%; }
 
 .visit-address .text-link { color: var(--wine); }
 
+.visit-map-section {
+  padding-block: clamp(1rem, 2.5vw, 2.5rem) clamp(2.75rem, 5.8vw, 6rem);
+  background: var(--paper);
+}
+
+.visit-map picture {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .42rem min(5vw, 5rem) .42rem .42rem;
+  background: var(--wash);
+}
+
+.visit-map img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.visit-map figcaption {
+  margin-block-start: .45rem;
+  color: var(--muted);
+  font-size: .75rem;
+  text-align: end;
+}
+
+.visit-map a { text-underline-offset: .18em; }
+.visit-map a:hover { color: var(--wine); }
+
 .site-footer { background: var(--night); color: #f5e3d9; }
 
 .footer-inner {

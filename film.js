@@ -12,7 +12,7 @@ function segment(progress, start, end) {
   return t * t * (3 - 2 * t);
 }
 
-export function mountFilm(track, renderContactFilm) {
+export function mountFilm(track, renderPage) {
   const stage = track.querySelector(".film-stage");
   const video = stage.querySelector(".scene-movie video");
   const deck = stage.querySelector(".scene-choices");
@@ -105,12 +105,12 @@ export function mountFilm(track, renderContactFilm) {
         syncMovie(progress, position);
       }
     }
-    renderContactFilm?.(position);
+    renderPage?.(position);
     if (smoother) schedule();
   }
 
   function schedule() {
-    if ((directed || smoother) && !frame && !document.hidden) frame = requestAnimationFrame(draw);
+    if ((directed || smoother || renderPage) && !frame && !document.hidden) frame = requestAnimationFrame(draw);
   }
 
   function measure() {

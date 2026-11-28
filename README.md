@@ -29,15 +29,20 @@ Quando a mídia falha, o retrato e os cartões fazem a passagem em CSS. Em movim
 
 ## Uma gota de luz
 
-O filme ocupa o fundo da Equipe. A câmera se aproxima levemente no impacto e a própria luz da tomada clareia a água. O título, o botão do WhatsApp e o endereço aparecem sobre essa água clara. O último quadro fica no fundo do contato. Em telas estreitas, o ponto de impacto fica mais baixo para dar espaço aos nomes da equipe.
+O quadro da gota surge enquanto as perguntas ainda estão na tela. Ele sobe mais devagar que a página e os primeiros quadros da tomada já avançam durante essa entrada. O enquadramento continua abrindo em direção ao impacto, e a própria luz da tomada clareia a água para receber o título, o botão do WhatsApp e o endereço. Em telas estreitas, o ponto de impacto fica mais baixo para dar espaço aos nomes da equipe.
 
-O MP4 carrega na aproximação da cena, com 1,73 MB em desktop e 637 KB no recorte vertical. As duas versões usam H.264 a 24 fps, com quadros-chave a cada oito quadros. A posição de rolagem sincroniza filme, enquadramento e troca de conteúdo. Se a mídia falhar, entram os quadros extraídos da tomada. Em movimento reduzido, sem JavaScript ou quando o conteúdo pede mais altura que a tela, Equipe e Agendamento ficam em fluxo. [Direção e prompts](evidencias/gota/direcao.md) · [Quadros do navegador](evidencias/gota/quadros-navegador.jpg).
+O MP4 carrega na aproximação da cena, com 1,73 MB em desktop e 637 KB no recorte vertical. As duas versões usam H.264 a 24 fps, com quadros-chave a cada oito quadros. A posição de rolagem sincroniza filme, enquadramento e troca de conteúdo. Se a mídia falhar, entram os quadros extraídos da tomada. Em movimento reduzido, sem JavaScript ou quando o conteúdo pede mais altura que a tela, Equipe e Agendamento ficam em fluxo. [Direção e prompts](evidencias/gota/direcao.md) · [Quadros da montagem original](evidencias/gota/quadros-navegador.jpg).
+
+## Passagens entre seções
+
+Uma curva em vinho leva das especialidades à galeria. Uma dobra de papel vira a página para as perguntas, e o próprio filme sobe para revelar a equipe. Depois do agendamento, os círculos do impacto se abrem até a chegada ao mapa. Um último arco vinho entrega o rodapé. A mesma posição de rolagem dos filmes conduz essas passagens nos dois sentidos. Em movimento reduzido ou sem JavaScript, o conteúdo segue em fluxo direto.
 
 ## Edição
 
 - [index.html](index.html) contém os textos, os dois caminhos de atendimento e os links comerciais.
 - [styles.css](styles.css) define a tipografia, as fichas, a equipe e o contato.
 - [cinema.css](cinema.css) define o palco e os enquadramentos.
+- [passages.css](passages.css) e [passages.js](passages.js) definem as máscaras e a posição de cada passagem.
 - [film.js](film.js) liga a rolagem ao vídeo e aos estados da abertura.
 - [contact-film.js](contact-film.js) liga a mesma rolagem à passagem para o agendamento. [video.js](video.js) compartilha a busca de quadros entre os dois filmes.
 - [script.js](script.js) liga a cena às abas e mantém os atalhos do menu.
@@ -52,6 +57,7 @@ A prévia usa `noindex`. Em uma publicação, configure a URL canônica e a URL 
 - Os atendimentos e as profissionais estão documentados na [cobertura da inauguração](https://www.vipsocial.com.br/noticia/claire-clinic-inaugura-em-itapema-com-proposta-integrada-de-estetica-facial-e-nutricao-saiba-detalhes/59066) e no [cadastro empresarial](https://www.empresasdobrasil.com.br/empresa/66854247000183-claire-clinic-ltda).
 - Perfil oficial informado no pedido. [Instagram da Clairé Clinic](https://www.instagram.com/claireclinic_/).
 - Os retratos da equipe vêm dos perfis profissionais de [Maria Eduarda Batista](https://www.instagram.com/dradudabtsa/) e [Heloisa Maresana](https://www.instagram.com/heloisamaresana/).
+- O mapa estático usa os dados de ruas do [OpenStreetMap](https://www.openstreetmap.org/copyright) e o pin da [ficha da Clairé no Google Maps](https://www.google.com/maps?cid=6485347199191320913).
 - A galeria editorial usa quatro publicações selecionadas no perfil público. As imagens originais e o reel são servidos pelo site e aparecem nas molduras da galeria. Cada publicação também tem um link para a sua página no Instagram. [Perfil facial](https://www.instagram.com/p/DfpfLznIGxK/) · [Histamina](https://www.instagram.com/reel/DfZ-2QnP0O_/) · [Alimentação no verão](https://www.instagram.com/p/DfNpeekoCFq/) · [Constância](https://www.instagram.com/p/DecuVnXmXUt/).
 - Licenças acompanhadas no projeto. [DM Sans](assets/fonts/OFL-DM-Sans.txt), [Instrument Serif](assets/fonts/OFL-Instrument-Serif.txt) e [Lenis 1.3.27](assets/vendor/LICENSE-Lenis.txt).
 
