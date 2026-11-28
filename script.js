@@ -96,30 +96,39 @@ selectFromHash();
 selectCare(activeCare || panels[0].id);
 tabs.hidden = false;
 
-const journal = document.querySelector("[data-journal]");
-const journalDialog = document.querySelector("[data-journal-dialog]");
-const journalTitle = journalDialog.querySelector("h2");
-const journalSource = journalDialog.querySelector("[data-journal-source]");
-const journalEmbed = journalDialog.querySelector("[data-journal-embed]");
+for (const carousel of document.querySelectorAll("[data-journal-carousel]")) {
+  const slides = carousel.querySelector(".journal-slides");
+  const controls = carousel.querySelector(".journal-controls");
+  const [previous, next] = controls.querySelectorAll("button");
+  const counter = controls.querySelector("output");
+  const total = slides.children.length;
+  const currentIndex = () => Math.round(slides.scrollLeft / slides.clientWidth);
 
-journal.addEventListener("click", (event) => {
-  const link = event.target.closest(".journal-link");
-  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (typeof journalDialog.showModal !== "function") return;
+  function updateControls() {
+    const index = currentIndex();
+    const count = `${index + 1} / ${total}`;
+    if (counter.value !== count) counter.value = count;
+    previous.setAttribute("aria-disabled", index === 0);
+    next.setAttribute("aria-disabled", index === total - 1);
+  }
 
-  event.preventDefault();
-  const title = link.querySelector("h3").textContent;
-  journalTitle.textContent = title;
-  journalSource.href = link.href;
-  journalDialog.showModal();
+  function goTo(index) {
+    const target = slides.children[index];
+    if (target) slides.scrollLeft = index * target.getBoundingClientRect().width;
+  }
 
-  const frame = document.createElement("iframe");
-  frame.title = title + " no Instagram";
-  frame.src = link.href + "embed/";
-  journalEmbed.replaceChildren(frame);
-});
-
-journalDialog.addEventListener("close", () => journalEmbed.replaceChildren());
+  previous.addEventListener("click", () => goTo(currentIndex() - 1));
+  next.addEventListener("click", () => goTo(currentIndex() + 1));
+  slides.addEventListener("scroll", updateControls, { passive: true });
+  slides.addEventListener("keydown", (event) => {
+    const targets = { ArrowLeft: currentIndex() - 1, ArrowRight: currentIndex() + 1, Home: 0, End: total - 1 };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    goTo(targets[event.key]);
+  });
+  updateControls();
+  controls.hidden = false;
+}
 
 if (typeof IntersectionObserver === "function") {
   const observer = new IntersectionObserver((entries) => {

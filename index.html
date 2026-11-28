@@ -231,67 +231,125 @@
             <p class="intro">Do perfil do rosto à rotina alimentar, explore assuntos que a equipe leva para além do consultório.</p>
           </header>
 
-          <div class="journal-grid" data-journal>
+          <div class="journal-grid">
             <article class="journal-card">
-              <a class="journal-link" href="https://www.instagram.com/p/DfpfLznIGxK/" target="_blank" rel="noopener noreferrer">
-                <div class="journal-image">
-                  <img src="./assets/images/retrato-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
-                  <span class="journal-format">Carrossel</span>
+              <div class="journal-window" data-journal-carousel>
+                <div class="journal-slides" id="journal-perfil-slides" tabindex="0" role="group" aria-label="Carrossel: O rosto visto de perfil">
+                  <img src="./assets/instagram/perfil-1.webp" width="640" height="800"
+                    alt="Retrato de perfil de uma mulher de blazer branco, com texto sobre como o ângulo da foto muda a percepção do rosto." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/perfil-2.webp" width="640" height="800"
+                    alt="O equilíbrio do perfil depende da relação entre nariz, lábios e queixo." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/perfil-3.webp" width="640" height="800"
+                    alt="Texto sobre como a projeção do queixo pode mudar a percepção do nariz e dos lábios." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/perfil-4.webp" width="640" height="800"
+                    alt="Texto sobre identificar o detalhe que mais influencia a percepção do perfil." loading="lazy" decoding="async">
                 </div>
-                <div class="journal-caption">
-                  <p class="eyebrow">Estética facial</p>
-                  <h3 class="display">O rosto visto de perfil</h3>
-                  <p>Um olhar para os ângulos do rosto e para os detalhes que dão equilíbrio ao perfil.</p>
-                  <span class="journal-open" aria-hidden="true"><span class="arrow arrow-out"></span></span>
+                <div class="journal-controls" hidden>
+                  <button type="button" aria-label="Imagem anterior" aria-controls="journal-perfil-slides" aria-disabled="true">
+                    <span class="arrow journal-arrow-back" aria-hidden="true"></span>
+                  </button>
+                  <output aria-label="Imagem atual">1 / 4</output>
+                  <button type="button" aria-label="Próxima imagem" aria-controls="journal-perfil-slides">
+                    <span class="arrow" aria-hidden="true"></span>
+                  </button>
                 </div>
-              </a>
+              </div>
+              <div class="journal-caption">
+                <p class="eyebrow">Estética facial</p>
+                <h3 class="display" id="journal-perfil-title">O rosto visto de perfil</h3>
+                <p>Um olhar para os ângulos do rosto e para os detalhes que dão equilíbrio ao perfil.</p>
+                <a class="text-link" href="https://www.instagram.com/p/DfpfLznIGxK/" target="_blank" rel="noopener noreferrer"
+                  aria-label="O rosto visto de perfil no Instagram">
+                  Ver publicação no Instagram <span class="arrow arrow-out" aria-hidden="true"></span>
+                </a>
+              </div>
             </article>
             <article class="journal-card">
-              <a class="journal-link" href="https://www.instagram.com/reel/DfZ-2QnP0O_/" target="_blank" rel="noopener noreferrer">
-                <div class="journal-image journal-image--fruit">
-                  <img src="./assets/images/nutricao-640.webp" width="640" height="298" alt="" loading="lazy" decoding="async">
-                  <span class="journal-format">Reel</span>
-                </div>
-                <div class="journal-caption">
-                  <p class="eyebrow">Nutrição clínica</p>
-                  <h3 class="display">Histamina e alimentação</h3>
-                  <p>Um vídeo sobre histamina nos alimentos e as perguntas que podem surgir na investigação de sintomas.</p>
-                  <span class="journal-open" aria-hidden="true"><span class="arrow arrow-out"></span></span>
-                </div>
-              </a>
+              <div class="journal-window">
+                <video controls playsinline preload="none" aria-labelledby="journal-histamina-title"
+                  poster="./assets/instagram/histamina.webp" src="./assets/instagram/histamina.mp4">
+                  <a href="https://www.instagram.com/reel/DfZ-2QnP0O_/">Assistir ao reel no Instagram</a>
+                </video>
+              </div>
+              <div class="journal-caption">
+                <p class="eyebrow">Nutrição clínica</p>
+                <h3 class="display" id="journal-histamina-title">Histamina e alimentação</h3>
+                <p>Um vídeo sobre histamina nos alimentos e as perguntas que podem surgir na investigação de sintomas.</p>
+                <a class="text-link" href="https://www.instagram.com/reel/DfZ-2QnP0O_/" target="_blank" rel="noopener noreferrer"
+                  aria-label="Histamina e alimentação no Instagram">
+                  Ver reel no Instagram <span class="arrow arrow-out" aria-hidden="true"></span>
+                </a>
+              </div>
             </article>
             <article class="journal-card">
-              <a class="journal-link" href="https://www.instagram.com/p/DfNpeekoCFq/" target="_blank" rel="noopener noreferrer">
-                <div class="journal-image journal-image--light">
-                  <img src="./assets/images/luz-ambar-640.webp" width="640" height="960" alt="" loading="lazy" decoding="async">
-                  <span class="journal-format">Carrossel</span>
+              <div class="journal-window" data-journal-carousel>
+                <div class="journal-slides" id="journal-verao-slides" tabindex="0" role="group" aria-label="Carrossel: Alimentação no verão">
+                  <img src="./assets/instagram/verao-1.webp" width="640" height="800"
+                    alt="Roupa de banho ao sol com o título Descomplicando a sua dieta para esse verão." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/verao-2.webp" width="640" height="800"
+                    alt="Sugestão de organizar a alimentação de um jeito sustentável sem cortar tudo de que se gosta." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/verao-3.webp" width="640" height="800"
+                    alt="Prato de comida com sugestões de refeições completas e hidratação." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/verao-4.webp" width="640" height="800"
+                    alt="Guarda-sóis sob céu azul com um convite a construir uma rotina que se consiga manter." loading="lazy" decoding="async">
                 </div>
-                <div class="journal-caption">
-                  <p class="eyebrow">Nutrição clínica</p>
-                  <h3 class="display">Alimentação no verão</h3>
-                  <p>Ideias para pensar a alimentação na estação mais quente com espaço para flexibilidade.</p>
-                  <span class="journal-open" aria-hidden="true"><span class="arrow arrow-out"></span></span>
+                <div class="journal-controls" hidden>
+                  <button type="button" aria-label="Imagem anterior" aria-controls="journal-verao-slides" aria-disabled="true">
+                    <span class="arrow journal-arrow-back" aria-hidden="true"></span>
+                  </button>
+                  <output aria-label="Imagem atual">1 / 4</output>
+                  <button type="button" aria-label="Próxima imagem" aria-controls="journal-verao-slides">
+                    <span class="arrow" aria-hidden="true"></span>
+                  </button>
                 </div>
-              </a>
+              </div>
+              <div class="journal-caption">
+                <p class="eyebrow">Nutrição clínica</p>
+                <h3 class="display" id="journal-verao-title">Alimentação no verão</h3>
+                <p>Ideias para pensar a alimentação na estação mais quente com espaço para flexibilidade.</p>
+                <a class="text-link" href="https://www.instagram.com/p/DfNpeekoCFq/" target="_blank" rel="noopener noreferrer"
+                  aria-label="Alimentação no verão no Instagram">
+                  Ver publicação no Instagram <span class="arrow arrow-out" aria-hidden="true"></span>
+                </a>
+              </div>
             </article>
             <article class="journal-card">
-              <a class="journal-link" href="https://www.instagram.com/p/DecuVnXmXUt/" target="_blank" rel="noopener noreferrer">
-                <div class="journal-image journal-image--table">
-                  <img src="./assets/images/mesa-620.webp" width="620" height="413" alt="" loading="lazy" decoding="async">
-                  <span class="journal-format">Carrossel</span>
+              <div class="journal-window" data-journal-carousel>
+                <div class="journal-slides" id="journal-constancia-slides" tabindex="0" role="group" aria-label="Carrossel: Por que falar de constância?">
+                  <img src="./assets/instagram/constancia-1.webp" width="640" height="800"
+                    alt="Tigela de amêndoas com texto sobre como uma dieta restritiva pode dificultar o emagrecimento." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/constancia-2.webp" width="640" height="800"
+                    alt="Texto sobre como a restrição dificulta manter a alimentação no dia a dia." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/constancia-3.webp" width="640" height="800"
+                    alt="Diagrama circular que relaciona restrição, fome e excesso." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/constancia-4.webp" width="640" height="800"
+                    alt="Texto sobre uma estratégia individualizada que respeite a rotina e as necessidades da pessoa." loading="lazy" decoding="async">
+                  <img src="./assets/instagram/constancia-5.webp" width="640" height="800"
+                    alt="Retrato da nutricionista com convite para agendar consulta." loading="lazy" decoding="async">
                 </div>
-                <div class="journal-caption">
-                  <p class="eyebrow">Nutrição clínica</p>
-                  <h3 class="display">Por que falar de constância?</h3>
-                  <p>Uma conversa sobre dietas restritivas e escolhas que cabem na rotina.</p>
-                  <span class="journal-open" aria-hidden="true"><span class="arrow arrow-out"></span></span>
+                <div class="journal-controls" hidden>
+                  <button type="button" aria-label="Imagem anterior" aria-controls="journal-constancia-slides" aria-disabled="true">
+                    <span class="arrow journal-arrow-back" aria-hidden="true"></span>
+                  </button>
+                  <output aria-label="Imagem atual">1 / 5</output>
+                  <button type="button" aria-label="Próxima imagem" aria-controls="journal-constancia-slides">
+                    <span class="arrow" aria-hidden="true"></span>
+                  </button>
                 </div>
-              </a>
+              </div>
+              <div class="journal-caption">
+                <p class="eyebrow">Nutrição clínica</p>
+                <h3 class="display" id="journal-constancia-title">Por que falar de constância?</h3>
+                <p>Uma conversa sobre dietas restritivas e escolhas que cabem na rotina.</p>
+                <a class="text-link" href="https://www.instagram.com/p/DecuVnXmXUt/" target="_blank" rel="noopener noreferrer"
+                  aria-label="Por que falar de constância? no Instagram">
+                  Ver publicação no Instagram <span class="arrow arrow-out" aria-hidden="true"></span>
+                </a>
+              </div>
             </article>
           </div>
 
           <div class="journal-footer">
-            <p>Capas ilustrativas. Abra os cartões para ver as publicações originais.</p>
             <a class="text-link" href="https://www.instagram.com/claireclinic_/" target="_blank" rel="noopener noreferrer">
               Seguir @claireclinic_ <span class="arrow arrow-out" aria-hidden="true"></span>
             </a>
@@ -327,19 +385,6 @@
           </div>
         </div>
       </section>
-
-      <dialog class="journal-dialog" aria-labelledby="journal-dialog-title" data-journal-dialog>
-        <div class="journal-dialog-inner" data-lenis-prevent>
-          <header>
-            <h2 class="display" id="journal-dialog-title"></h2>
-            <form method="dialog"><button class="button button-outline" autofocus>Fechar</button></form>
-          </header>
-          <a class="text-link" data-journal-source target="_blank" rel="noopener noreferrer">
-            Abrir no Instagram <span class="arrow arrow-out" aria-hidden="true"></span>
-          </a>
-          <div class="journal-embed" data-journal-embed></div>
-        </div>
-      </dialog>
 
       <div class="contact-story" id="passagem-da-gota">
         <div class="contact-stage">
